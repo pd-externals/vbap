@@ -11,8 +11,6 @@
 
 #include "vbap.h"
 
-#define RVBAP_VERSION "rvbap v1.2.1 - (c) Olaf Matthes 2003-2007, based on vbap by Ville Pulkki"
-
 #ifndef MAX_LS_SETS
 # define MAX_LS_SETS 100 // maximum number of loudspeaker sets (triplets or pairs) allowed
 #endif

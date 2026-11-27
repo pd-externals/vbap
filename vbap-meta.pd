@@ -4,5 +4,5 @@
 #X text 10 50 AUTHOR Ville Pulkki;
 #X text 10 70 DESCRIPTION spatialization using Vector Based Amplitude
 Panning;
-#X text 10 107 VERSION 1.2;
+#X text 10 107 VERSION 1.2.2;
 #X restore 10 10 pd META;

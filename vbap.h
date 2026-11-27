@@ -33,8 +33,13 @@
 #define MAX_LS_AMOUNT 55 // maximum amount of loudspeakers, can be increased, but see comments next to MAX_LS_SETS above
 #define MIN_VOL_P_SIDE_LGTH 0.01
 
-#define VBAP_VERSION "vbap v1.2.1 - (c) Ville Pulkki 1999-2006 (Pd port by HCS)"
-#define DFLS_VERSION "define_loudspeakers v1.2.1 - (c) Ville Pulkki 1999-2006"
+#ifndef LIBRARY_VERSION
+# define LIBRARY_VERSION "v1.2.2"
+#endif
+
+#define VBAP_VERSION "vbap " LIBRARY_VERSION " - (c) Ville Pulkki 1999-2006 (Pd port by HCS)"
+#define DFLS_VERSION "define_loudspeakers " LIBRARY_VERSION " - (c) Ville Pulkki 1999-2006"
+#define RVBAP_VERSION "rvbap " LIBRARY_VERSION " - (c) Olaf Matthes 2003-2007, based on vbap by Ville Pulkki"
 
 static const t_float rad2ang = 360.0 / (2.0f * M_PI);
 static const t_float atorad = (2.0f * M_PI) / 360.0f;
