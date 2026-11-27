@@ -9,27 +9,13 @@
 
    See copyright in file with name LICENSE.txt */
 
-#include <math.h>
-
-#ifdef MAXMSP
-#include "ext.h" /* you must include this - it contains the external object's link to max */
-#define t_float float
-#endif
-
-#ifdef PD
-#include "m_pd.h" /* you must include this - it contains the external object's link to pure data */
-# define A_LONG A_FLOAT
-# define SETLONG SETFLOAT
-# define outlet_int outlet_float
-#endif
-
-#ifndef M_PI
-#define M_PI 3.14159265358979323846264338327950288
-#endif
+#include "vbap.h"
 
 #define RVBAP_VERSION "rvbap v1.2.1 - (c) Olaf Matthes 2003-2007, based on vbap by Ville Pulkki"
 
-#define MAX_LS_SETS 100 // maximum number of loudspeaker sets (triplets or pairs) allowed
+#ifndef MAX_LS_SETS
+# define MAX_LS_SETS 100 // maximum number of loudspeaker sets (triplets or pairs) allowed
+#endif
 #define MAX_LS_AMOUNT 55 // maximum amount of loudspeakers, can be increased
 
 #ifdef _WINDOWS
@@ -197,7 +183,6 @@ static void rvbap_assist(t_rvbap *x, void *b, long m, long a, char *s)
 static void angle_to_cart(long azi, long ele, t_float res[3])
 /* converts angular coordinates to cartesian */
 {
-    t_float atorad = (2.0 * M_PI / 360.0) ;
     res[0] = cos((t_float) azi * atorad) * cos((t_float) ele * atorad);
     res[1] = sin((t_float) azi * atorad) * cos((t_float) ele * atorad);
     res[2] = sin((t_float) ele * atorad);
@@ -206,7 +191,6 @@ static void angle_to_cart(long azi, long ele, t_float res[3])
 static void cart_to_angle(t_float cvec[3], t_float avec[3])
 // converts cartesian coordinates to angular
 {
-    t_float atorad = (t_float)(2.0 * M_PI / 360.0) ;
     t_float pi = (t_float)M_PI;
     t_float dist, atan_y_per_x, atan_x_pl_y_per_z;
     t_float azi, ele;

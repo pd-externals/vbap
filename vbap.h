@@ -13,13 +13,17 @@
 #include "max2pd.h"
 
 // Revised by Z. Settel to dynamically allocate memory
+#ifndef MAX_LS_SETS
 # define MAX_LS_SETS 745 // maximum number of loudspeaker sets (triplets or pairs) allowed -- allows for up to 44 speakers in 3D config
 //#define MAX_LS_SETS 100 // former maximum value crashed for 3D speaker configurations with more than 13 speakers
 //#define MAX_LS_SETS 571 // example: for up to 32 speakers in 3D config
+#endif
 
 #else // Max
 
+#ifndef MAX_LS_SETS
 # define MAX_LS_SETS 100 // maximum number of loudspeaker sets (triplets or pairs) allowed - This can crash when too many speakers are defined
+#endif
 
 #endif
 
@@ -32,8 +36,8 @@
 #define VBAP_VERSION "vbap v1.2.1 - (c) Ville Pulkki 1999-2006 (Pd port by HCS)"
 #define DFLS_VERSION "define_loudspeakers v1.2.1 - (c) Ville Pulkki 1999-2006"
 
-static t_float rad2ang = 360.0 / (2.0f * M_PI);
-static t_float atorad = (2.0f * M_PI) / 360.0f;
+static const t_float rad2ang = 360.0 / (2.0f * M_PI);
+static const t_float atorad = (2.0f * M_PI) / 360.0f;
 
 #ifdef VBAP_OBJECT
     // inside vbap object, so sending matrix from define_loudspeakers is a simple call to the vbap receiver...

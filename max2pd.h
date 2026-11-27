@@ -11,6 +11,7 @@
 /* different names for the same thing */
 #define Atom t_atom
 #define Symbol t_symbol
+#define A_LONG A_FLOAT
 
 /* allocate memory */
 #define sysmem_newptr(size) getbytes(128)
